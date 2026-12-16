@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>هنا الزعيم - برنامج صيانة الجوالات</title><meta name="theme-color" content="#0e1a2b"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>window.ZCFG={apiKey:"AIzaSyDPnYqksZpq2bRggs2WlMEFhjqVgAJLFP4",authDomain:"afdal-wadk-vat.firebaseapp.com",projectId:"afdal-wadk-vat",storageBucket:"afdal-wadk-vat.firebasestorage.app",messagingSenderId:"1035728808743",appId:"1:1035728808743:web:47617d4bfeca67903e1702"};</script><script>// النسخة السحابية لبرنامج الزعيم: تسجيل دخول المحل ثم تحميل البيانات من Firestore وتشغيل البرنامج
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>هنا الزعيم - برنامج صيانة الجوالات</title><meta name="theme-color" content="#0e1a2b"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>window.ZBR={name:"فون ون",url:"https://omerubdalmahmoud-lab.github.io/alzaeem/",all:"https://omerubdalmahmoud-lab.github.io/branches/"};</script><script>window.ZCFG={apiKey:"AIzaSyDPnYqksZpq2bRggs2WlMEFhjqVgAJLFP4",authDomain:"afdal-wadk-vat.firebaseapp.com",projectId:"afdal-wadk-vat",storageBucket:"afdal-wadk-vat.firebasestorage.app",messagingSenderId:"1035728808743",appId:"1:1035728808743:web:47617d4bfeca67903e1702"};</script><script>// النسخة السحابية لبرنامج الزعيم: تسجيل دخول المحل ثم تحميل البيانات من Firestore وتشغيل البرنامج
 (function(){
 const FIREBASE_CONFIG = window.ZCFG;
-const APP_VER = "2026-12-17.1";
+const APP_VER = "2026-12-17.3";
 window.CLOUD = true;
 const $ = s => document.querySelector(s);
 const cln = o => JSON.parse(JSON.stringify(o));
@@ -549,5 +549,15 @@ if(t!='adj'&&$('#k7').checked&&q*p>0)db.cash.push({id:uid(),t:t=='in'?'out':'in'
 save();toast('✅ تم حفظ حركة المخزون');go('stock')};
 window.movDel=function(id){if(!isAdmin())return;if(!confirm('حذف هذه الحركة من سجل المخزون؟'))return;db.mov=db.mov.filter(m=>m.id!=id);save();go('stock')};
 })();
+;/* ===== زر تبديل الفرع في شاشة الدخول ===== */
+(function(){
+const B=window.ZBR;if(!B)return;
+const add=()=>{const box=document.querySelector('#main .lgbox, #main #cl');if(!box||box.querySelector('.zbr'))return;
+box.insertAdjacentHTML('beforeend','<div class="zbr" style="margin-top:14px;border-top:1px solid #dde3ec;padding-top:12px"><a href="'+B.url+'" style="display:inline-flex;align-items:center;gap:6px;color:#2f6df6;text-decoration:none;font-weight:bold">🔁 التبديل إلى فرع '+B.name+'</a><br><a href="'+B.all+'" style="font-size:12px;color:#888;text-decoration:none">كل الفروع</a></div>')};
+const og=showLogin;showLogin=function(){const r=og.apply(this,arguments);try{add()}catch(e){}return r};
+new MutationObserver(()=>{try{add()}catch(e){}}).observe(document.getElementById('main'),{childList:true});add();
+})();
+;/* ===== تغيير اسم المحل مرة واحدة ===== */
+(function(){const R=window.ZREN;if(!R)return;try{if(db.set&&db.set.shop===R.from){db.set.shop=R.to;save();if(document.querySelector('#main .lgbox'))showLogin()}}catch(e){}})();
 
 </script></body></html>
